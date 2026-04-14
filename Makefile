@@ -17,9 +17,14 @@ set_env:
 
 compile:
 	@echo "Compiling protocol..."
+	$(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/bse/bse_md_bin_v0.9.pdsl -p $(OUTPUT_DIR)
 	$(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/bse/bse_trade_bin_v0.9.pdsl -p $(OUTPUT_DIR)
+	# TODO: hkex_cccg_v1.4.pdsl - waiting for fin-protoc to support Bitmap[] syntax
+	# $(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/hke/hkex_cccg_v1.4.pdsl -p $(OUTPUT_DIR)
+	# TODO: lseg_native_bin_v17.0.2.pdsl - waiting for fin-protoc metadata parsing fix
+	# $(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/lse/lseg/lseg_native_bin_v17.0.2.pdsl -p $(OUTPUT_DIR)
+	$(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/risk/risk_v0.1.0.pdsl -p $(OUTPUT_DIR)
 	$(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/sample/sample.pdsl -p $(OUTPUT_DIR)
-	$(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/risk/risk_v0.1.0.dsl -p $(OUTPUT_DIR)
 	$(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/sse/binary/sse_bin_v0.57.pdsl -p $(OUTPUT_DIR)
 	$(BIN_DIR)/fin-protoc -f ./submodules/fin-proto/szse/binary/szse_bin_v1.29.pdsl -p $(OUTPUT_DIR)
 
